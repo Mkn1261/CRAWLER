@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BIS Knowledge Base — Bureau of Indian Standards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --bis-navy:      #003087;
+  --bis-navy-dk:   #001f5b;
+  --bis-navy-mid:  #0a3d8f;
+  --bis-blue-lt:   #e8eef8;
+  --bis-blue-pale: #f0f4fb;
+  --saffron:       #FF6200;
+  --saffron-lt:    #ff8533;
+  --saffron-pale:  #fff3ec;
+  --flag-green:    #138808;
+  --flag-green-lt: #e8f5e9;
+  --white:         #ffffff;
+  --gray-50:       #f8f9fa;
+  --gray-100:      #f0f2f5;
+  --gray-200:      #e4e8ed;
+  --gray-300:      #cbd2db;
+  --gray-400:      #9ba8b8;
+  --gray-600:      #4a5568;
+  --gray-700:      #2d3748;
+  --gray-900:      #1a202c;
+  --text:          #1a202c;
+  --text-sec:      #4a5568;
+  --text-muted:    #718096;
+  --border:        #d8dee6;
+  --border-lt:     #edf0f4;
+  --shadow-sm:     0 1px 3px rgba(0,48,135,0.08),0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:     0 4px 12px rgba(0,48,135,0.1),0 2px 4px rgba(0,0,0,0.05);
+  --serif: 'Noto Serif',Georgia,serif;
+  --sans:  'Noto Sans',system-ui,sans-serif;
+  --mono:  'Source Code Pro','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{background:var(--gray-50);color:var(--text);font-family:var(--sans);line-height:1.6;min-height:100vh}
+
+/* tricolor */
+.tricolor{display:flex;height:5px}
+.tc-s{flex:1;background:#FF6200}
+.tc-w{flex:1;background:#fff;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+.tc-g{flex:1;background:#138808}
+
+/* top bar */
+.top-bar{background:var(--bis-navy-dk);padding:.3rem 2rem;display:flex;justify-content:space-between;align-items:center}
+.top-bar-l{font-size:.7rem;color:rgba(255,255,255,.6);font-family:var(--sans)}
+.top-bar-r{display:flex;gap:1rem}
+.top-bar-r a{font-size:.68rem;color:rgba(255,255,255,.55);text-decoration:none;transition:color .15s}
+.top-bar-r a:hover{color:var(--saffron-lt)}
+
+/* header */
+header{background:var(--bis-navy);box-shadow:0 2px 12px rgba(0,0,0,.2);position:sticky;top:0;z-index:100}
+.header-main{max-width:1200px;margin:0 auto;padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo-a{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.logo-svg{width:52px;height:52px;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.logo-texts{display:flex;flex-direction:column}
+.logo-title{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:#fff;line-height:1.1;letter-spacing:.02em}
+.logo-hi{font-size:.67rem;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-top:.1rem}
+.logo-mini{font-size:.6rem;color:rgba(255,255,255,.4);font-style:italic;margin-top:.05rem}
+
+.hdr-controls{display:flex;align-items:center;gap:.75rem;flex-shrink:0}
+.status-pill{display:flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.28rem .75rem;font-family:var(--mono);font-size:.67rem;color:rgba(255,255,255,.8)}
+.sdot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 6px #4ade80;animation:pdot 2.5s ease-in-out infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.35}}
+.turn-txt{font-family:var(--mono);font-size:.64rem;color:rgba(255,255,255,.45);white-space:nowrap}
+.new-chat{display:flex;align-items:center;gap:.35rem;background:var(--saffron);border:none;color:#fff;font-family:var(--sans);font-size:.77rem;font-weight:700;padding:.42rem 1rem;border-radius:4px;cursor:pointer;letter-spacing:.03em;transition:background .15s}
+.new-chat:hover{background:var(--saffron-lt)}
+
+/* nav */
+.nav-bar{background:var(--bis-navy-mid);border-top:1px solid rgba(255,255,255,.08)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-lnk{font-size:.77rem;font-weight:500;color:rgba(255,255,255,.65);text-decoration:none;padding:.58rem 1.1rem;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;letter-spacing:.02em}
+.nav-lnk:hover,.nav-lnk.active{color:#fff;border-bottom-color:var(--saffron)}
+
+/* search hero */
+.s-hero{background:linear-gradient(135deg,var(--bis-navy) 0%,var(--bis-navy-mid) 60%,#1a4da8 100%);padding:2.75rem 2rem 2.25rem;position:relative;overflow:hidden}
+.s-hero::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.s-hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,98,0,.15);border:1px solid rgba(255,98,0,.35);color:#ffb380;font-family:var(--mono);font-size:.67rem;letter-spacing:.15em;text-transform:uppercase;padding:.28rem .85rem;border-radius:20px;margin-bottom:1.2rem}
+.badge-dot{width:6px;height:6px;background:var(--saffron);border-radius:50%}
+.s-hero h1{font-family:var(--serif);font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:700;color:#fff;line-height:1.25;margin-bottom:.65rem}
+.s-hero h1 em{font-style:normal;color:#ffb047}
+.s-hero-sub{font-size:.88rem;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 1.75rem;line-height:1.7}
+
+/* search box */
+.sbox{display:flex;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.25);border:2px solid transparent;transition:border-color .2s,box-shadow .2s}
+.sbox:focus-within{border-color:var(--saffron);box-shadow:0 4px 20px rgba(0,0,0,.25),0 0 0 3px rgba(255,98,0,.15)}
+.s-icon{display:flex;align-items:center;padding:0 .9rem 0 1rem;color:var(--gray-400)}
+.s-input{flex:1;border:none;outline:none;padding:.88rem .5rem;font-family:var(--sans);font-size:.93rem;color:var(--text);background:transparent;caret-color:var(--saffron)}
+.s-input::placeholder{color:var(--gray-400)}
+.topk-sel{border:none;border-left:1px solid var(--border-lt);background:var(--gray-50);color:var(--text-muted);font-family:var(--mono);font-size:.7rem;padding:0 .72rem;cursor:pointer;outline:none}
+.topk-sel option{background:#fff}
+.ask-btn{display:flex;align-items:center;gap:.5rem;background:var(--saffron);border:none;color:#fff;font-family:var(--sans);font-size:.82rem;font-weight:700;padding:0 1.4rem;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;transition:background .15s;white-space:nowrap}
+.ask-btn:hover:not(:disabled){background:var(--saffron-lt)}
+.ask-btn:disabled{background:var(--gray-300);cursor:not-allowed}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;margin-top:.9rem}
+.chip{font-size:.73rem;color:rgba(255,255,255,.65);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:.28rem .7rem;cursor:pointer;transition:all .15s;white-space:nowrap}
+.chip:hover{background:rgba(255,98,0,.2);border-color:rgba(255,98,0,.4);color:#fff}
+
+/* page body */
+.pbody{max-width:1200px;margin:0 auto;padding:1.75rem 2rem;display:grid;grid-template-columns:1fr 300px;gap:1.75rem;align-items:start}
+@media(max-width:900px){.pbody{grid-template-columns:1fr}.sidebar{order:-1}}
+
+/* skeleton */
+.skel-wrap{display:none;flex-direction:column;gap:.65rem;background:#fff;border:1px solid var(--border);border-radius:6px;padding:1.4rem;box-shadow:var(--shadow-sm)}
+.skel-wrap.on{display:flex}
+.skel{border-radius:4px;background:linear-gradient(90deg,var(--gray-100) 25%,var(--gray-200) 50%,var(--gray-100) 75%);background-size:200% 100%;animation:shim 1.4s ease infinite}
+@keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* answer card */
+.ans-card{display:none;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;box-shadow:var(--shadow-sm);animation:fup .3s ease}
+.ans-card.on{display:block}
+@keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.ans-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:.82rem 1.2rem;background:var(--bis-blue-pale);border-bottom:1px solid var(--bis-blue-lt)}
+.ans-hdr-l{display:flex;align-items:flex-start;gap:.6rem}
+.ans-hdr-ico{width:28px;height:28px;background:var(--bis-navy);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.ans-q{font-family:var(--serif);font-size:.93rem;font-weight:600;color:var(--bis-navy);line-height:1.4}
+.verified{display:flex;align-items:center;gap:.3rem;background:var(--flag-green-lt);border:1px solid #a8d5a2;color:var(--flag-green);font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;padding:.18rem .48rem;border-radius:3px;white-space:nowrap;flex-shrink:0}
+.ans-body{padding:1.2rem 1.45rem;font-size:.88rem;line-height:1.85;color:var(--text);white-space:pre-wrap;word-break:break-word;border-bottom:1px solid var(--border-lt)}
+.ans-foot{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.2rem;background:var(--gray-50);font-family:var(--mono);font-size:.62rem;color:var(--text-muted)}
+
+/* sources */
+.src-panel{display:none;margin-top:.9rem;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.src-panel.on{display:block}
+.src-hdr{display:flex;align-items:center;justify-content:space-between;padding:.62rem 1.1rem;background:var(--bis-blue-pale);border-bottom:1px solid var(--bis-blue-lt)}
+.src-hdr-title{display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.76rem;font-weight:700;color:var(--bis-navy);text-transform:uppercase;letter-spacing:.06em}
+.src-badge{background:var(--bis-navy);color:#fff;font-family:var(--mono);font-size:.6rem;padding:.1rem .38rem;border-radius:10px}
+.src-item{padding:.75rem 1.1rem;border-bottom:1px solid var(--border-lt);transition:background .1s}
+.src-item:last-child{border-bottom:none}
+.src-item:hover{background:var(--bis-blue-pale)}
+.src-top{display:flex;align-items:flex-start;gap:.55rem;margin-bottom:.3rem}
+.src-num{min-width:22px;height:22px;background:var(--bis-navy);color:#fff;font-family:var(--mono);font-size:.6rem;font-weight:600;border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem}
+.src-title{font-size:.81rem;font-weight:600;color:var(--bis-navy);line-height:1.35;flex:1}
+.src-score{font-family:var(--mono);font-size:.63rem;font-weight:600;flex-shrink:0}
+.src-tags{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.3rem}
+.src-tag{font-family:var(--mono);font-size:.58rem;color:var(--bis-navy);background:var(--bis-blue-lt);border:1px solid rgba(0,48,135,.15);padding:.08rem .38rem;border-radius:2px}
+.src-url{display:block;font-family:var(--mono);font-size:.63rem;color:var(--saffron);text-decoration:none;word-break:break-all;transition:color .15s}
+.src-url:hover{color:var(--bis-navy);text-decoration:underline}
+
+/* sidebar */
+.sidebar{display:flex;flex-direction:column;gap:1.2rem}
+.sc{background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.sc-title{display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--bis-navy);padding:.52rem 1rem}
+.sc-body{padding:.82rem 1rem}
+.stats-g{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.stat-b{background:var(--bis-blue-pale);border:1px solid var(--bis-blue-lt);border-radius:5px;padding:.58rem .72rem}
+.stat-n{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--bis-navy);line-height:1;margin-bottom:.2rem}
+.stat-l{font-size:.63rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.hist-list{display:flex;flex-direction:column;gap:.28rem}
+.h-item{font-size:.76rem;color:var(--text-sec);padding:.38rem .55rem;border-radius:4px;border:1px solid transparent;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .12s;display:flex;align-items:center;gap:.4rem}
+.h-item::before{content:'';width:3px;height:3px;border-radius:50%;background:var(--gray-300);flex-shrink:0}
+.h-item:hover{background:var(--saffron-pale);border-color:rgba(255,98,0,.2);color:var(--saffron)}
+.h-item:hover::before{background:var(--saffron)}
+.tips-l{display:flex;flex-direction:column;gap:.45rem}
+.tip{display:flex;gap:.45rem;font-size:.75rem;color:var(--text-sec);line-height:1.45}
+.tip-arr{color:var(--saffron);font-weight:700;flex-shrink:0}
+.qlinks{display:flex;flex-direction:column;gap:.28rem}
+.ql{display:flex;align-items:center;gap:.48rem;font-size:.76rem;color:var(--bis-navy);text-decoration:none;padding:.32rem .5rem;border-radius:4px;transition:background .12s}
+.ql:hover{background:var(--bis-blue-pale)}
+.ql-ico{color:var(--saffron);font-size:.62rem;font-weight:700}
+
+/* empty */
+.empty{background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow-sm);text-align:center;padding:3.5rem 2rem;color:var(--text-muted)}
+.empty-emb{width:60px;height:60px;margin:0 auto 1.1rem;opacity:.15}
+.empty h3{font-family:var(--serif);font-size:1rem;color:var(--bis-navy);margin-bottom:.45rem;opacity:.6}
+.empty p{font-size:.8rem;line-height:1.7;opacity:.65}
+
+/* error */
+.err-box{display:none;background:#fef2f2;border:1px solid #fca5a5;border-left:4px solid #c0392b;border-radius:6px;padding:.95rem 1.2rem;color:#991b1b;font-size:.83rem}
+.err-box.on{display:block}
+
+/* footer */
+footer{margin-top:2rem;background:var(--bis-navy-dk);border-top:3px solid var(--saffron)}
+.ft-tri{display:flex;height:3px}
+.ft-inner{max-width:1200px;margin:0 auto;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.65rem}
+.ft-copy{font-size:.7rem;color:rgba(255,255,255,.45);font-family:var(--sans)}
+.ft-links{display:flex;gap:1.2rem}
+.ft-links a{font-size:.7rem;color:rgba(255,255,255,.5);text-decoration:none;transition:color .15s}
+.ft-links a:hover{color:var(--saffron-lt)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--gray-100)}
+::-webkit-scrollbar-thumb{background:var(--gray-300);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--bis-navy)}
+</style>
+</head>
+<body>
+
+<div class="tricolor"><div class="tc-s"></div><div class="tc-w"></div><div class="tc-g"></div></div>
+
+<div class="top-bar">
+  <div class="top-bar-l">Government of India &nbsp;|&nbsp; Ministry of Consumer Affairs, Food &amp; Public Distribution</div>
+  <div class="top-bar-r">
+    <a href="https://www.bis.gov.in" target="_blank">bis.gov.in ↗</a>
+    <a href="https://www.bis.gov.in/?lang=en" target="_blank">English</a>
+    <a href="https://www.bis.gov.in/?lang=hi" target="_blank">हिन्दी</a>
+  </div>
+</div>
+
+<header>
+  <div class="header-main">
+    <a class="logo-a" href="https://www.bis.gov.in" target="_blank" rel="noopener">
+      <svg class="logo-svg" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="26" cy="26" r="24" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+        <circle cx="26" cy="26" r="17" stroke="#FF6200" stroke-width="1.2" stroke-dasharray="3 2.5"/>
+        <circle cx="26" cy="26" r="10" stroke="rgba(255,255,255,0.35)" stroke-width="0.75"/>
+        <circle cx="26" cy="26" r="5" fill="#FF6200" opacity="0.9"/>
+        <circle cx="26" cy="26" r="2.5" fill="white"/>
+        <line x1="26" y1="3"  x2="26" y2="13" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+        <line x1="26" y1="39" x2="26" y2="49" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+        <line x1="3"  y1="26" x2="13" y2="26" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+        <line x1="39" y1="26" x2="49" y2="26" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+        <line x1="9"  y1="9"  x2="16" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <line x1="36" y1="36" x2="43" y2="43" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <line x1="43" y1="9"  x2="36" y2="16" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <line x1="16" y1="36" x2="9"  y2="43" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <text x="26" y="30" text-anchor="middle" font-family="serif" font-size="7.5" font-weight="bold" fill="white" letter-spacing="1">BIS</text>
+      </svg>
+      <div class="logo-texts">
+        <span class="logo-title">Bureau of Indian Standards</span>
+        <span class="logo-hi">भारतीय मानक ब्यूरो</span>
+        <span class="logo-mini">Ministry of Consumer Affairs, Food &amp; Public Distribution</span>
+      </div>
+    </a>
+    <div class="hdr-controls">
+      <div class="status-pill"><div class="sdot" id="statusDot"></div><span id="statusText">Loading…</span></div>
+      <span class="turn-txt" id="turnInfo">New session</span>
+      <button class="new-chat" onclick="newChat()">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M5.5 1v9M1 5.5h9" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        New Chat
+      </button>
+    </div>
+  </div>
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <a class="nav-lnk active" href="#">Knowledge Base</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/product-certification/?lang=en" target="_blank">Product Certification</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/hallmarking-home/?lang=en" target="_blank">Hallmarking</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/standards/?lang=en" target="_blank">Standards</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/compulsory-registration-scheme/?lang=en" target="_blank">CRS</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/act-rules-regulations/?lang=en" target="_blank">Acts &amp; Rules</a>
+      <a class="nav-lnk" href="https://www.bis.gov.in/whats-new/?lang=en" target="_blank">What's New</a>
+    </div>
+  </nav>
+</header>
+
+<section class="s-hero">
+  <div class="s-hero-inner">
+    <div class="hero-badge"><div class="badge-dot"></div>AI-Powered Knowledge Search</div>
+    <h1>Search the <em>BIS</em> Knowledge Base</h1>
+    <p class="s-hero-sub">Ask questions about Indian Standards, certification procedures, hallmarking, QCO notifications and official BIS regulations. Every answer sourced directly from official BIS documents.</p>
+    <div class="sbox">
+      <div class="s-icon">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="7" cy="7" r="5" stroke="#9ba8b8" stroke-width="1.5"/>
+          <path d="M11 11l3 3" stroke="#9ba8b8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <input class="s-input" id="questionInput" type="text" placeholder="e.g. What are the requirements for ISI mark certification?" autocomplete="off"/>
+      <select class="topk-sel" id="topkSelect">
+        <option value="4">4 src</option>
+        <option value="6" selected>6 src</option>
+        <option value="8">8 src</option>
+        <option value="10">10 src</option>
+      </select>
+      <button class="ask-btn" id="askBtn" onclick="handleAsk()">
+        Search
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="chips">
+      <button class="chip" onclick="suggest(this)">ISI mark certification</button>
+      <button class="chip" onclick="suggest(this)">Gold hallmarking procedure</button>
+      <button class="chip" onclick="suggest(this)">CRS product list</button>
+      <button class="chip" onclick="suggest(this)">BIS Act 2016</button>
+      <button class="chip" onclick="suggest(this)">Foreign manufacturer certification</button>
+      <button class="chip" onclick="suggest(this)">How to apply for BIS license</button>
+    </div>
+  </div>
+</section>
+
+<div class="pbody">
+  <div class="main-col">
+    <div class="skel-wrap" id="skelWrap">
+      <div class="skel" style="height:12px;width:55%"></div>
+      <div class="skel" style="height:12px;width:80%"></div>
+      <div class="skel" style="height:12px;width:68%"></div>
+      <div class="skel" style="height:12px;width:87%"></div>
+      <div class="skel" style="height:12px;width:58%"></div>
+    </div>
+    <div class="err-box" id="errBox"></div>
+    <div class="ans-card" id="ansCard">
+      <div class="ans-hdr">
+        <div class="ans-hdr-l">
+          <div class="ans-hdr-ico">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1C3.686 1 1 3.686 1 7s2.686 6 6 6 6-2.686 6-6-2.686-6-6-6z" stroke="white" stroke-width="1.2"/><path d="M7 6v4M7 4.5v.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="ans-q" id="ansQ"></div>
+        </div>
+        <div class="verified">
+          <svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1.5 4l2 2 3-3" stroke="#138808" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          VERIFIED
+        </div>
+      </div>
+      <div class="ans-body" id="ansBody"></div>
+      <div class="ans-foot">
+        <span>Sourced from official BIS documents only</span>
+        <span id="ansTime"></span>
+      </div>
+    </div>
+    <div class="src-panel" id="srcPanel">
+      <div class="src-hdr">
+        <div class="src-hdr-title">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="2" stroke="#003087" stroke-width="1.2"/><path d="M3.5 4.5h6M3.5 6.5h6M3.5 8.5h4" stroke="#003087" stroke-width="1" stroke-linecap="round"/></svg>
+          Documents Retrieved
+          <span class="src-badge" id="srcCnt">0</span>
+        </div>
+      </div>
+      <div id="srcList"></div>
+    </div>
+    <div class="empty" id="emptyState">
+      <svg class="empty-emb" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" stroke="#003087" stroke-width="2"/><circle cx="32" cy="32" r="20" stroke="#FF6200" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="32" cy="32" r="8" fill="#003087" opacity="0.6"/><circle cx="32" cy="32" r="3" fill="#FF6200"/></svg>
+      <h3>Bureau of Indian Standards Knowledge Base</h3>
+      <p>Ask any question about BIS standards, certification schemes,<br/>hallmarking procedures, regulations, or official BIS documents.<br/>Every answer is grounded in official sources — no hallucinations.</p>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sc">
+      <div class="sc-title">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><rect x="1" y="7" width="2" height="4" fill="white" rx="0.5"/><rect x="5" y="4" width="2" height="7" fill="white" rx="0.5"/><rect x="9" y="1" width="2" height="10" fill="white" rx="0.5"/></svg>
+        Index Statistics
+      </div>
+      <div class="sc-body">
+        <div class="stats-g">
+          <div class="stat-b"><div class="stat-n" id="statChunks">—</div><div class="stat-l">Chunks</div></div>
+          <div class="stat-b"><div class="stat-n" id="statQ">0</div><div class="stat-l">Queries</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-title">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M6 3v3l2 2" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Recent Queries
+      </div>
+      <div class="sc-body">
+        <div class="hist-list" id="histList">
+          <div style="font-size:.73rem;color:var(--text-muted)">No queries yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-title">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M5 2H3a1 1 0 00-1 1v6a1 1 0 001 1h6a1 1 0 001-1V7" stroke="white" stroke-width="1.2" stroke-linecap="round"/><path d="M8 2h2v2M10 2L6 6" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Quick Links — BIS Portal
+      </div>
+      <div class="sc-body">
+        <div class="qlinks">
+          <a class="ql" href="https://www.bis.gov.in/product-certification/?lang=en" target="_blank"><span class="ql-ico">▸</span>Product Certification</a>
+          <a class="ql" href="https://www.bis.gov.in/hallmarking-home/?lang=en" target="_blank"><span class="ql-ico">▸</span>Hallmarking</a>
+          <a class="ql" href="https://www.bis.gov.in/compulsory-registration-scheme/?lang=en" target="_blank"><span class="ql-ico">▸</span>CRS — Electronics</a>
+          <a class="ql" href="https://www.bis.gov.in/standards/?lang=en" target="_blank"><span class="ql-ico">▸</span>Indian Standards</a>
+          <a class="ql" href="https://www.bis.gov.in/act-rules-regulations/?lang=en" target="_blank"><span class="ql-ico">▸</span>Acts &amp; Regulations</a>
+          <a class="ql" href="https://www.bis.gov.in/whats-new/?lang=en" target="_blank"><span class="ql-ico">▸</span>What's New / Notices</a>
+          <a class="ql" href="https://www.bis.gov.in/laboratories/?lang=en" target="_blank"><span class="ql-ico">▸</span>Recognized Labs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-title">
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="5" r="3.5" stroke="white" stroke-width="1.2"/><path d="M4.5 8.5h3M6 8.5v2" stroke="white" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Search Tips
+      </div>
+      <div class="sc-body">
+        <div class="tips-l">
+          <div class="tip"><span class="tip-arr">›</span>Mention scheme names (Scheme I, CRS, FMCS)</div>
+          <div class="tip"><span class="tip-arr">›</span>Ask about fees, timelines, documents required</div>
+          <div class="tip"><span class="tip-arr">›</span>Use IS numbers for specific standards</div>
+          <div class="tip"><span class="tip-arr">›</span>Follow up without repeating full context</div>
+          <div class="tip"><span class="tip-arr">›</span>Click source URLs to open original docs</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="ft-tri"><div style="flex:1;background:#FF6200"></div><div style="flex:1;background:#fff;opacity:.12"></div><div style="flex:1;background:#138808"></div></div>
+  <div class="ft-inner">
+    <div class="ft-copy">© Bureau of Indian Standards, Government of India &nbsp;·&nbsp; Knowledge Base powered by FAISS + Groq AI &nbsp;·&nbsp; Answers grounded in official BIS documents only</div>
+    <div class="ft-links">
+      <a href="https://www.bis.gov.in" target="_blank">BIS Portal</a>
+      <a href="https://www.bis.gov.in/rti/?lang=en" target="_blank">RTI</a>
+      <a href="https://www.bis.gov.in/act-rules-regulations/?lang=en" target="_blank">Legal</a>
+      <a href="https://www.bis.gov.in/whats-new/?lang=en" target="_blank">What's New</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API="http://localhost:8000";
+let sessionId=null,turnCount=0,queryCount=0,qHist=[];
+
+window.addEventListener("DOMContentLoaded",async()=>{
+  try{
+    const r=await fetch(`${API}/stats`),d=await r.json();
+    if(d.indexed){
+      document.getElementById("statChunks").textContent=fmt(d.total_chunks);
+      document.getElementById("statusDot").style.background="#4ade80";
+      document.getElementById("statusDot").style.boxShadow="0 0 6px #4ade80";
+      document.getElementById("statusText").textContent="Index Ready";
+    }else{
+      dot("#f87171","none","Index Not Found");
+    }
+  }catch{dot("#9ca3af","none","Server Offline")}
+});
+
+function dot(bg,sh,txt){
+  document.getElementById("statusDot").style.background=bg;
+  document.getElementById("statusDot").style.boxShadow=sh;
+  document.getElementById("statusText").textContent=txt;
+}
+
+document.getElementById("questionInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();handleAsk()}
+});
+
+function suggest(btn){
+  document.getElementById("questionInput").value=btn.textContent;
+  handleAsk();
+}
+
+async function newChat(){
+  if(sessionId){await fetch(`${API}/session/${sessionId}`,{method:"DELETE"}).catch(()=>{}); sessionId=null;}
+  turnCount=0;
+  document.getElementById("questionInput").value="";
+  document.getElementById("turnInfo").textContent="New session";
+  clearUI();
+  document.getElementById("emptyState").style.display="";
+  document.getElementById("questionInput").focus();
+}
+
+async function handleAsk(){
+  const q=document.getElementById("questionInput").value.trim();
+  if(!q){document.getElementById("questionInput").focus();return;}
+  const topK=parseInt(document.getElementById("topkSelect").value);
+  setLoad(true); clearUI();
+  try{
+    const res=await fetch(`${API}/ask`,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question:q,top_k:topK,session_id:sessionId})});
+    if(!res.ok){const e=await res.json().catch(()=>({detail:res.statusText}));throw new Error(e.detail||"Server error")}
+    const data=await res.json();
+    sessionId=data.session_id; turnCount++; queryCount++;
+    document.getElementById("turnInfo").textContent=`Turn ${turnCount} · Active`;
+    document.getElementById("statQ").textContent=queryCount;
+    renderAns(data); pushHist(q);
+  }catch(e){showErr(e.message);}
+  finally{setLoad(false);}
+}
+
+function renderAns(d){
+  document.getElementById("ansQ").textContent=d.question;
+document.getElementById("ansBody").innerHTML = linkify(d.answer);
+  document.getElementById("ansTime").textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  document.getElementById("ansCard").classList.add("on");
+  if(d.sources?.length){
+    document.getElementById("srcCnt").textContent=d.sources.length;
+    document.getElementById("srcList").innerHTML=d.sources.map(renderSrc).join("");
+    document.getElementById("srcPanel").classList.add("on");
+  }
+  document.getElementById("emptyState").style.display="none";
+}
+
+function renderSrc(s){
+  const tags=[];
+  if(s.content_type) tags.push(s.content_type.toUpperCase());
+  if(s.page_num)     tags.push(`Page ${s.page_num}`);
+  if(s.section_heading) tags.push(trunc(s.section_heading,30));
+  const pct=Math.round(s.score*100);
+  const col=s.score>.75?"var(--flag-green)":s.score>.5?"var(--saffron)":"var(--gray-400)";
+  return `<div class="src-item">
+    <div class="src-top">
+      <div class="src-num">${s.rank}</div>
+      <div class="src-title">${esc(s.document_title||"Untitled")}</div>
+      <div class="src-score" style="color:${col}">${pct}%</div>
+    </div>
+    ${tags.length?`<div class="src-tags">${tags.map(t=>`<span class="src-tag">${esc(t)}</span>`).join("")}</div>`:""}
+    ${s.source_url&&s.source_url!=="N/A"?`<a class="src-url" href="${esc(s.source_url)}" target="_blank" rel="noopener">${esc(s.source_url)}</a>`:""}
+  </div>`;
+}
+
+function pushHist(q){
+  qHist.unshift(q); if(qHist.length>8) qHist.pop();
+  document.getElementById("histList").innerHTML=qHist.map(h=>`
+    <div class="h-item" onclick="document.getElementById('questionInput').value=this.dataset.q;handleAsk()" data-q="${esc(h)}">${esc(h)}</div>`).join("");
+}
+
+function setLoad(on){
+  document.getElementById("skelWrap").classList.toggle("on",on);
+  const b=document.getElementById("askBtn"); b.disabled=on;
+  b.innerHTML=on?`Searching…`:`Search <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+function clearUI(){
+  ["ansCard","srcPanel","errBox"].forEach(id=>document.getElementById(id).classList.remove("on"));
+  document.getElementById("emptyState").style.display="none";
+  document.getElementById("srcList").innerHTML="";
+}
+
+function showErr(msg){
+  const b=document.getElementById("errBox");
+  b.innerHTML=`<strong>Error:</strong> ${esc(msg)}`;
+  b.classList.add("on");
+  document.getElementById("emptyState").style.display="none";
+}
+
+function fmt(n){if(!n)return"0";if(n>=1e6)return(n/1e6).toFixed(1)+"M";if(n>=1000)return(n/1e3).toFixed(0)+"K";return String(n)}
+function trunc(s,n){return s?.length>n?s.slice(0,n)+"…":s}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+
+
+
+function linkify(text) {
+  const urlPattern = /(https?:\/\/[^\s]+)/g;
+
+  return esc(text).replace(urlPattern, function(url) {
+    return `<a href="${url}" target="_blank" style="color:#003087;text-decoration:underline;">${url}</a>`;
+  });
+}
+</script>
+</body>
+</html>
+
+
